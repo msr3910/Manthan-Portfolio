@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manthan S Dave - Excellence Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40wAJ0Y+T9F1bT1c9Q9F5Q9zI/1B/n5yO8h8i5I5y5P5q5z5d5p5x5e5y5t5r5v5Q5z5h5w5d5h5n5c5e5s5w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* --- GLOBAL BODY STYLING (30% Transparent Background) --- */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #E0E0E0;
+            overflow-x: hidden;
+
+            /* NEW GLOBAL BACKGROUND STYLING */
+            background-image: url('img/IMG_20240303_122038_686.jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed; 
+            background-size: cover;
+            background-position: center center; 
+            
+            /* GLOBAL OVERLAY: 70% opaque (for 30% transparency effect) */
+            background-color: rgba(13, 13, 26, 0.7); 
+            background-blend-mode: multiply; 
+        }
+
+        /* --- HERO SECTION STYLING --- */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 100; 
+            position: relative; 
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #FF69B4;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .cta-button {
+            text-decoration: none;
+            color: #E0E0E0;
+            padding: 15px 30px;
+            border: 2px solid #FF69B4;
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            display: inline-block; 
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #FF69B4;
+            color: #0A091E;
+            transform: scale(1.05) rotate(0deg); 
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        .content-section {
+            min-height: 100vh;
+            padding: 100px 5%;
+        }
+        
+        /* --- ABOUT ME GRID --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 80px;
+            margin-top: 50px;
+            align-items: start;
+        }
+
+        /* --- AVATAR CONTAINER (SECTION BACKGROUND ADJUSTED FOR READABILITY) --- */
+        .avatar-container {
+            position: sticky;
+            top: 50px; 
+            height: 600px;
+            background-color: rgba(20, 19, 53, 0.9);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .my-2d-avatar {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 50%; 
+            object-fit: cover; 
+            aspect-ratio: 1 / 1;
+            border: 5px solid #FF69B4; 
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.7); 
+        }
+
+        .avatar-caption {
+            text-align: center;
+            padding: 20px 0 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #FF69B4;
+        }
+        
+        /* Box to contain the personal/professional text for readability */
+        .content-box {
+            background-color: rgba(20, 19, 53, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- DETAILS CONTENT --- */
+        .details-content h3 {
+            color: #FF69B4;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+        .details-content h3::after { 
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: #FF69B4;
+            margin-top: 5px;
+        }
+
+        .details-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .details-content ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+        .details-content ul li::before {
+            content: '→';
+            color: #FF69B4;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .details-divider {
+            border: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, #4a4a74, #1a1a2e);
+            margin: 30px 0;
+        }
+
+        .education-item, .experience-item {
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            background-color: rgba(20, 19, 53, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: #E0E0E0; 
+        }
+        .degree {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #FF69B4;
+        }
+        .institution, .focus-area {
+            font-size: 0.95em;
+            color: #E0E0E0; 
+        }
+        
+        /* Project Card Styling */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background-color: rgba(20, 19, 53, 0.9);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            color: #E0E0E0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            height: 300px;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #FF69B4;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-out;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .project-card:hover::before {
+            transform: translateY(0);
+        }
+
+        .project-card span {
+            z-index: 2;
+            position: relative;
+        }
+
+        /* --- SKILLS SECTION STYLING --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .skill-category {
+            background-color: rgba(20, 19, 53, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-category h3 {
+             color: #E94560;
+        }
+        
+        .skill-item {
+            margin: 25px 0;
+        }
+
+        .skill-item p {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #ccc;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .skill-bar {
+            background-color: #1f1e3d;
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6A5ACD, #FF69B4); 
+            border-radius: 10px;
+            width: 0%; 
+            box-shadow: 0 0 10px rgba(106, 90, 205, 0.8);
+        }
+
+
+        /* --- PRE-ANIMATION STATE: HIDE ELEMENTS --- */
+        .reveal-title,
+        .reveal-card,
+        .my-2d-avatar,
+        .parallax-text { 
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        /* Contact Section Styling */
+        .contact-section {
+            background-color: rgba(20, 19, 53, 0.9);
+            padding-bottom: 50px;
+            text-align: center;
+        }
+
+        .contact-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 10px;
+            background-color: rgba(10, 9, 30, 0.95);
+            box-shadow: 0 0 40px rgba(255, 105, 180, 0.1);
+        }
+
+        .contact-form-container input,
+        .contact-form-container textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #4a4a74;
+            background-color: #1f1e3d;
+            color: #E0E0E0;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        
+        .submit-button {
+            background-color: #FF69B4;
+            color: #0A091E;
+            border: none;
+            padding: 15px 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            border-radius: 5px;
+        }
+        
+        /* --- FOOTER STYLING --- */
+        footer {
+            text-align: center;
+            padding: 20px 5%;
+            background-color: rgba(10, 9, 30, 0.9);
+            border-top: 1px solid #1f1e3d;
+            font-size: 0.9em;
+            color: #4a4a74;
+        }
+        
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: #FF69B4;
+            text-decoration: none;
+            font-size: 1.8rem; 
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: #E94560;
+        }
+
+        /* ==================================== */
+        /* --- MOBILE RESPONSIVENESS MEDIA QUERIES --- */
+        /* ==================================== */
+        
+        @media (max-width: 900px) {
+            .about-grid {
+                /* Collapse 2-column layout to 1 column */
+                grid-template-columns: 1fr; 
+                gap: 50px;
+            }
+            .avatar-container {
+                /* Remove sticky positioning on small screens */
+                position: relative;
+                top: auto;
+                height: auto;
+                min-height: 350px;
+                margin-bottom: 20px; /* Space before main text block */
+            }
+            .my-2d-avatar {
+                /* Ensure avatar stays responsive */
+                max-width: 300px;
+            }
+            .content-section {
+                /* Reduce vertical padding on mobile */
+                padding: 50px 5%; 
+                min-height: auto; /* Allow content to dictate height */
+            }
+            .skills-grid {
+                /* Reduce skill grid gap */
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-content h1 {
+                /* Shrink large hero text */
+                font-size: 3.5rem; 
+            }
+            .button-group {
+                /* Stack buttons vertically */
+                flex-direction: column; 
+                gap: 15px;
+                padding: 0 10%;
+            }
+            .cta-button {
+                /* Full width buttons */
+                width: 100%; 
+                padding: 12px 20px;
+            }
+            h2.parallax-text {
+                /* Reduce section title size */
+                font-size: 1.8rem; 
+            }
+            .projects-grid {
+                /* Ensure project cards stack nicely */
+                grid-template-columns: 1fr;
+            }
+            .project-card {
+                height: 200px;
+            }
+            .contact-form-container {
+                padding: 20px;
+            }
+            .social-links a {
+                /* Slightly smaller icons */
+                font-size: 1.5rem; 
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1 class="stagger-text">MANTHAN S DAVE</h1>
+            <p class="stagger-text">Building Excellence, One Pixel at a Time.</p>
+            
+            <div class="button-group">
+                <a href="#about" class="cta-button">Who Am I?</a>
+                <a href="#projects" class="cta-button">View My Work</a>
+                <a href="#contact" class="cta-button">Connect Now →</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="content-section">
+        <div class="parallax-wrapper">
+            <h2 class="reveal-title parallax-text">WHO AM I?</h2>
+        </div>
+        
+        <div class="about-grid">
+            
+            <div class="avatar-container">
+                <img src="20250606_180619.jpg" alt="Manthan S Dave Avatar" class="my-2d-avatar">
+                <p class="avatar-caption">Hi, I'm Manthan S Dave!</p>
+            </div>
+
+            <div class="details-content reveal-stagger">
+                
+                <h3>👋 Personal Snapshot</h3>
+                <div class="content-box">
+                    <p><strong>Name:</strong> Manthan S Dave</p>
+                    <p><strong>Mobile:</strong> 9726346536</p>
+                    <p><strong>Email:</strong> davemanthans3095@gmail.com</p>
+                    <p><strong>City:</strong> Anand, India</p>
+                    <p><strong>Current Status:</strong> Highly motivated 3rd-year B.Tech (AI & Data Science) student</p>
+                </div>
+                
+                <hr class="details-divider">
+                
+                <h3>🌟 Professional Overview </h3>
+                <div class="content-box">
+                    <p>
+                        I am a highly motivated B.Tech (AI & Data Science) student with a strong passion for creative design, content
+                        development, and leveraging **Generative AI tools** to enhance productivity. Proficient in visual communication
+                        (Posters, Thumbnails, Logos) and adept at crafting **eye-catching content** for digital platforms.
+                        An excellent communicator, fluent in English, Gujarati, and Hindi, with developing skills in leadership and
+                        public speaking. I'm actively seeking roles that blend technical understanding with creative application.
+                    </p>
+                </div>
+
+                <hr class="details-divider">
+
+                <h3>🎓 Educational Background</h3>
+                <div class="education-item">
+                    <p class="degree">B.Tech in Artificial Intelligence and Data Science</p>
+                    <p class="institution">A.D.Patel Institute Of Technology (A.D.I.T.) | The Charutar Vidhya Mandal University (CVM)</p>
+                    <p class="focus-area">**Status:** Pursuing (3rd Year) | **Expected Graduation:** 2027</p>
+                    <p class="focus-area">Specializing in AI models, Data Analysis, and leveraging Generative AI for creative solutions.</p>
+                </div>
+                <div class="education-item">
+                    <p class="degree">Higher Secondary Education (HSC)</p>
+                    <p class="institution">Stream: Science | Year of Completion: 2023</p>
+                </div>
+
+                <hr class="details-divider">
+
+                <h3>🚀 Relevant Experience</h3>
+                <div class="experience-item">
+                    <h4>Digital Design Specialist (Freelance/Group Work)</h4>
+                    <ul>
+                        <li>**Creative Asset Development:** Currently responsible for designing all digital visual assets, including **posters and thumbnails**, for a local music group’s releases and promotions.</li>
+                        <li>**Engagement Focused Design:** Directly applied knowledge of content strategy to create high-impact thumbnails that successfully boost video click-through rates (CRs) and audience engagement.</li>
+                        <li>**Visual Branding:** Ensured all designs were visually cohesive and maintained a strong brand identity across various platforms.</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <h4>Content & Prompting Projects (Self-Driven)</h4>
+                    <ul>
+                        <li>**Viral Content Creation:** Developed and executed content strategies focused on emotional and factual narratives, consistently generating **eye-catching and shareable** material.</li>
+                        <li>**Prompt Engineering for Design:** Utilized advanced AI prompting techniques to rapidly generate logo and poster design concepts, dramatically reducing initial ideation and prototyping time.</li>
+                    </ul>
+                </div>
+                <div class="experience-item">
+                    <h4>Front-End Development Prototyping (AI-Assisted)</h4>
+                    <ul>
+                        <li>**Rapid Website Prototyping:** Successfully used precise AI prompting to generate functional front-end code (HTML/CSS) for small web projects, focusing on user-friendly and aesthetic interfaces.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <hr class="details-divider">
+    
+    <section id="skills" class="content-section">
+        <div class="parallax-wrapper">
+            <h2 class="reveal-title parallax-text">CREATIVE SYNERGY: SKILLS</h2>
+        </div>
+        
+        <div class="skills-grid reveal-stagger">
+
+            <div class="skill-category">
+                <h3>🤖 AI & Data Power</h3>
+                <p>The technical foundation that drives efficient and innovative output.</p>
+                
+                <div class="skill-item">
+                    <p><span>Generative AI Prompting (Concept to Asset)</span><span class="skill-percentage" data-percent="95">95%</span></p>
+                    <div class="skill-bar"><div class="skill-fill" data-percent="95"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <p><span>Python/Data Science Fundamentals(Using AI)</span><span class="skill-percentage" data-percent="75">75%</span></p>
+                    <div class="skill-bar"><div class="skill-fill" data-percent="75"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <p><span>HTML/CSS Prototyping (AI-Assisted)</span><span class="skill-percentage" data-percent="70">70%</span></p>
+                    <div class="skill-bar"><div class="skill-fill" data-percent="70"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category">
+                <h3>✨ Visual & Content Impact</h3>
+                <p>Crafting eye-catching visuals that maximize engagement and CTR.</p>
+                
+                <div class="skill-item">
+                    <p><span>Thumbnail & Poster Design Excellence</span><span class="skill-percentage" data-percent="90">90%</span></p>
+                    <div class="skill-bar"><div class="skill-fill" data-percent="90"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <p><span>Visual Branding & Cohesion</span><span class="skill-percentage" data-percent="85">85%</span></p>
+                    <div class="skill-bar"><div class="skill-fill" data-percent="85"></div></div>
+                </div>
+
+                <div class="skill-item">
+                    <p><span>Strategic Content Writing</span><span class="skill-percentage" data-percent="80">80%</p>
+                    <div class="skill-bar"><div class="skill-fill" data-percent="80"></div></div>
+                </div>
+            </div>
+            
+            <div class="skill-category">
+                <h3>🗣️ Professional Competencies</h3>
+                <p>My essential soft skills that ensure effective team communication.</p>
+                
+                <div class="skill-item">
+                    <p><span>Multilingual Communication (ENG/HIN/GUJ)</span><span class="skill-percentage" data-percent="95">95%</span></p>
+                    <div class="skill-bar"><div class="skill-fill" data-percent="95"></div></div>
+                </div>
+                
+                <div class="skill-item">
+                    <p><span>Leadership & Collaborative Teamwork</span><span class="skill-percentage" data-percent="85">85%</span></p>
+                    <div class="skill-bar"><div class="skill-fill" data-percent="85"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="content-section">
+        <div class="parallax-wrapper">
+            <h2 class="reveal-title parallax-text">THE WORK.</h2>
+        </div>
+        
+        <div class="projects-grid">
+            <div class="project-card reveal-card"><span>Project One: Coming Soon</span></div>
+            <div class="project-card reveal-card"><span>Project Two: Coming Soon</span></div>
+            <div class="project-card reveal-card"><span>Project Three: Coming Soon</span></div>
+        </div>
+    </section>
+    
+    <section id="contact" class="content-section contact-section">
+        <div class="parallax-wrapper">
+            <h2 class="reveal-title parallax-text">LET'S CONNECT.</h2>
+        </div>
+        
+        <p class="reveal-stagger">I'm currently seeking opportunities where design meets data. Reach out!</p>
+
+        <div class="contact-form-container reveal-card">
+            <form action="#" method="POST"> 
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+        </div>
+
+        <div class="social-links reveal-stagger">
+    <h3 style="color: #FF69B4;">Find Me Online</h3>
+    
+    <a href="https://linkedin.com/in/manthansdave" target="_blank" title="LinkedIn" style="text-decoration: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width: 1.8rem; height: 1.8rem; fill: currentColor; vertical-align: middle;">
+            <path d="M416 32H32C14.3 32 0 46.3 0 64v384c0 17.7 14.3 32 32 32h384c17.7 0 32-14.3 32-32V64c0-17.7-14.3-32-32-32zM135.5 416H77.1V191.9h58.4V416zM106.3 167.3a30.8 30.8 0 1 1-61.6 0 30.8 30.8 0 1 1 61.6 0zM368 416h-58.4V296.7c0-14.2-.6-28.7-1.6-39.6-1.6-17.7-14.2-34.7-39-34.7-19.6 0-35.3 10.7-38.8 20.3-1.6 4.3-2.6 10.2-2.6 15.6V416h-58.4V191.9h56.6v24.6c7.7-11.8 19.3-27.1 51.5-27.1 37 0 65.3 26.5 65.3 83V416z"/>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/manthansdave" target="_blank" title="GitHub" style="text-decoration: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" style="width: 1.8rem; height: 1.8rem; fill: currentColor; vertical-align: middle;">
+            <path d="M165.9 204.6L293.7 332.4c6.2 6.2 16.4 6.2 22.6 0l127.1-127.1c6.2-6.2 6.2-16.4 0-22.6l-11.3-11.3c-6.2-6.2-16.4-6.2-22.6 0L248 298.7 87.7 138.4c-6.2-6.2-16.4-6.2-22.6 0l-11.3 11.3c-6.2 6.2-6.2 16.4 0 22.6L165.9 204.6z"/>
+            <path d="M165.9 204.6L293.7 332.4c6.2 6.2 16.4 6.2 22.6 0l127.1-127.1c6.2-6.2 6.2-16.4 0-22.6l-11.3-11.3c-6.2-6.2-16.4-6.2-22.6 0L248 298.7 87.7 138.4c-6.2-6.2-16.4-6.2-22.6 0l-11.3 11.3c-6.2 6.2-6.2 16.4 0 22.6L165.9 204.6zM248 8C111.9 8 0 119.9 0 256c0 113.8 73.1 209.4 174.4 243.6 12.8 2.3 17.4-5.2 17.4-11.5 0-5.8-.2-21.2-.3-41.6-70.8 15.4-85.7-34.4-85.7-34.4-11.6-29.4-28.3-37.2-28.3-37.2-23.2-15.8 1.8-15.4 1.8-15.4 25.6 1.8 39.1 26.4 39.1 26.4 22.8 39.1 59.8 27.8 74.4 21.3 2.3-16.6 8.9-27.8 16.2-34.3C185 364.7 118 338.9 118 255.4c0-29.4 10.3-53.5 27.2-72.4-2.7-6.8-11.7-34.2 2.6-71.3 0 0 22.3-7.2 73.4 27.7 21.2-5.9 43.8-8.9 66.2-8.9s45 3 66.2 8.9c51.1-34.9 73.4-27.7 73.4-27.7 14.3 37.1 5.3 64.5 2.6 71.3 16.9 18.9 27.2 43 27.2 72.4 0 83.7-67 109.4-130.4 116.5 10.2 8.8 19.3 26.7 19.3 53.8 0 38.8-.3 70.3-.3 80.8 0 6.3 4.6 13.9 17.4 11.5C422.9 465.4 496 369.8 496 256 496 119.9 384.1 8 248 8z"/>
+        </svg>
+    </a>
+    
+    <a href="https://twitter.com/manthansdave" target="_blank" title="X (Twitter)" style="text-decoration: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 1.8rem; height: 1.8rem; fill: currentColor; vertical-align: middle;">
+            <path d="M389.2 48h75c2.4 0 4.6 1.4 5.6 3.4 1.1 2-.2 4.4-2.3 5.4L400.6 64h-10.4l-57.8 57.8L389.2 48zM416 128H96c-17.7 0-32 14.3-32 32v224c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V160c0-17.7-14.3-32-32-32zm0 32v224H96V160h320zm-104.9 84.8l-123.3 123.3c-2.4 2.4-6.4 2.4-8.8 0l-57.8-57.8c-2.4-2.4-2.4-6.4 0-8.8l11.3-11.3c2.4-2.4 6.4-2.4 8.8 0l46.5 46.5 112-112c2.4-2.4 6.4-2.4 8.8 0l11.3 11.3c2.4 2.4 2.4 6.4 0 8.8z"/>
+        </svg>
+    </a>
+    
+    <a href="https://instagram.com/ms_dave_030" target="_blank" title="Instagram" style="text-decoration: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width: 1.8rem; height: 1.8rem; fill: currentColor; vertical-align: middle;">
+            <path d="M224.1 128.6c11.3-11.3 28.3-11.3 39.6 0l64 64c11.3 11.3 11.3 28.3 0 39.6l-64 64c-11.3 11.3-28.3 11.3-39.6 0l-64-64c-11.3-11.3-11.3-28.3 0-39.6l64-64zM224 416c88.4 0 160-71.6 160-160s-71.6-160-160-160S64 167.6 64 256s71.6 160 160 160zM400 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zM224 352a96 96 0 1 0 0-192 96 96 0 1 0 0 192z"/>
+        </svg>
+    </a>
+</div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Manthan S Dave. Built with creativity and AI. Excellence in execution. <a href="#top" style="color: #FF69B4; text-decoration: none;">↑ Back to Top</a></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script> 
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initParallaxText() {
+            gsap.utils.toArray(".parallax-text").forEach(text => {
+                gsap.to(text, {
+                    y: -100,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: text,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: 0.8,
+                    }
+                });
+            });
+        }
+
+        function initHeroAnimation() {
+            gsap.from(".stagger-text", {
+                opacity: 0,
+                y: 50,
+                duration: 1.2,
+                ease: "power3.out",
+                stagger: 0.2,
+            });
+
+            gsap.from(".button-group", { 
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                ease: "power2.out",
+                delay: 0.8
+            });
+        }
+
+        function initScrollReveals(selector, vars = {}) {
+            gsap.utils.toArray(selector).forEach(element => {
+                gsap.fromTo(element, 
+                    { opacity: 0, y: 50 },
+                    { 
+                        opacity: 1, 
+                        y: 0, 
+                        duration: 1, 
+                        ease: "power3.out",
+                        ...vars,
+                        scrollTrigger: {
+                            trigger: element,
+                            start: "top 85%",
+                            toggleActions: "play none none none",
+                        }
+                    }
+                );
+            });
+        }
+        
+        function initSkillBars() {
+            gsap.utils.toArray(".skill-fill").forEach(fill => {
+                const percent = fill.getAttribute('data-percent');
+
+                gsap.to(fill, {
+                    width: `${percent}%`,
+                    duration: 1.5,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: fill.parentElement,
+                        start: "top 80%",
+                        toggleActions: "play none none none",
+                    }
+                });
+            });
+        }
+
+        function initCardHovers() {
+            gsap.utils.toArray(".project-card").forEach(card => {
+                const tiltIntensity = 8;
+                const innerText = card.querySelector('span');
+                
+                let moveHandler = (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const xPct = (x / rect.width - 0.5) * 2;
+                    const yPct = (y / rect.height - 0.5) * 2;
+
+                    gsap.to(card, {
+                        rotationY: xPct * tiltIntensity,
+                        rotationX: -yPct * tiltIntensity,
+                        scale: 1.02,
+                        duration: 0.5,
+                        ease: "power2.out"
+                    });
+                };
+                
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(innerText, { y: -10, scale: 1.05, duration: 0.3 });
+                    card.addEventListener('mousemove', moveHandler);
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        duration: 0.7,
+                        rotationX: 0,
+                        rotationY: 0,
+                        scale: 1,
+                        ease: "elastic.out(1, 0.5)"
+                    });
+                    gsap.to(innerText, { y: 0, scale: 1, duration: 0.3 });
+                    card.removeEventListener('mousemove', moveHandler);
+                });
+            });
+        }
+
+        function animate2DAvatar() {
+            gsap.fromTo(".my-2d-avatar", 
+                { scale: 0.8, opacity: 0, rotationY: 90, y: 50 },
+                { 
+                    scale: 1, 
+                    opacity: 1, 
+                    rotationY: 0, 
+                    y: 0,
+                    duration: 1.5, 
+                    ease: "elastic.out(1, 0.75)",
+                    scrollTrigger: {
+                        trigger: ".my-2d-avatar",
+                        start: "top 75%",
+                        toggleActions: "play none none none"
+                    }
+                }
+            );
+
+            gsap.to(".my-2d-avatar", {
+                boxShadow: "0 0 30px rgba(233, 69, 96, 0.7)",
+                repeat: -1,
+                yoyo: true,
+                duration: 2,
+                ease: "power1.inOut",
+                delay: 2
+            });
+        }
+        
+        function initAvatar3DPlaceholder() {
+            console.log("3D Avatar Placeholder initialized. Currently using 2D image.");
+        }
+
+
+        // --- Initialize all functions on page load ---
+        document.addEventListener("DOMContentLoaded", () => {
+            initHeroAnimation();
+            
+            initParallaxText(); 
+            initSkillBars();
+
+            initScrollReveals(".reveal-title"); 
+            initScrollReveals(".content-box, .details-content li, .social-links a", { stagger: 0.05 }); 
+            initScrollReveals(".reveal-card", { stagger: 0.15 });
+            initScrollReveals(".contact-form-container");
+
+            initCardHovers();
+            animate2DAvatar();
+            initAvatar3DPlaceholder();
+        });
+    </script>
+</body>
+</html>
